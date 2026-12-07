@@ -399,11 +399,11 @@ export default function LaptopCatalog({
 
   const accessoryCategories = [
     'All',
-    'Power & Chargers',
-    'Peripherals',
-    'Stands & Docks',
-    'Bags & Protection',
-    'Hardware Upgrades'
+    'SSD Upgrades',
+    'RAM Upgrades',
+    'Mouse',
+    'Keyboards',
+    'Mousepads'
   ];
 
   const filteredAccessories = useMemo(() => {
@@ -453,7 +453,7 @@ export default function LaptopCatalog({
             Explore Certified Laptops & Accessories
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-2">
-            32-point tested laptops and genuine OEM accessories backed by RS Warranty. Filter by specs, price, or browse categories below.
+            32-point tested laptops and compatible SSD, RAM, mouse, keyboards & mousepads backed by RS Warranty. Filter by specs or browse categories below.
           </p>
         </div>
 
@@ -497,7 +497,7 @@ export default function LaptopCatalog({
               placeholder={
                 catalogTab === 'laptops'
                   ? "Search Dell Latitude, HP ProBook, i7, 16GB, Touch, 15.6\"..."
-                  : "Search chargers, Logitech mouse, bags, RAM, SSD..."
+                  : "Search SSD, DDR4 RAM, wireless mouse, keyboard, mousepad..."
               }
               className="w-full pl-10 pr-9 py-2 text-xs sm:text-sm bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
             />

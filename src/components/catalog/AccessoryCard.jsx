@@ -51,7 +51,7 @@ export default function AccessoryCard({
           alt={accessory.name}
           className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
           onError={(e) => {
-            e.target.src = "https://images.unsplash.com/photo-1544652478-6653e09f18a2?w=800&auto=format&fit=crop&q=80";
+            e.target.src = "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&auto=format&fit=crop&q=80";
           }}
         />
       </div>

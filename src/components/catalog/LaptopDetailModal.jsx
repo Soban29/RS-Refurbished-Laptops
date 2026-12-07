@@ -126,8 +126,20 @@ export default function LaptopDetailModal({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const addonCatalog = [
+    { id: 'acc-mouse-wireless', name: 'Logitech M221 / Dell WM126 Silent Wireless Mouse' },
+    { id: 'acc-keyboard-wireless', name: 'Dell KM3322W / HP Wireless Keyboard & Mouse Combo' },
+    { id: 'acc-mousepad-compact', name: 'RS Pro Anti-Slip Stitched-Edge Fabric Mousepad' }
+  ];
+
+  const selectedAddonNames = addonCatalog
+    .filter(item => selectedAddons.includes(item.id))
+    .map(item => item.name);
+
   const whatsappMessage = encodeURIComponent(
-    `Hello RS Refurbished! I am interested in inquiring/ordering:\n*${laptop.name}*\nConfig: ${selectedRam}GB RAM | ${selectedStorage >= 1024 ? '1 TB' : `${selectedStorage} GB`} SSD\nStatus: ${isConfigAvailable ? 'In Stock' : 'Temporarily Unavailable'}\n\nPlease share today's best price, condition pictures, and delivery details!`
+    `Hello RS Refurbished! I am interested in inquiring/ordering:\n*${laptop.name}*\nConfig: ${selectedRam}GB RAM | ${selectedStorage >= 1024 ? '1 TB' : `${selectedStorage} GB`} SSD` +
+    (selectedAddonNames.length > 0 ? `\nAdd-ons: ${selectedAddonNames.join(', ')}` : '') +
+    `\nStatus: ${isConfigAvailable ? 'In Stock' : 'Temporarily Unavailable'}\n\nPlease share today's best price, condition pictures, and delivery details!`
   );
   const whatsappDirectUrl = `https://wa.me/918668848486?text=${whatsappMessage}`;
 
@@ -336,11 +348,7 @@ export default function LaptopDetailModal({
                   </div>
 
                   <div className="space-y-1.5">
-                    {[
-                      { id: 'acc-04', name: 'Logitech M221 Silent Wireless Mouse', price: 649, original: 1295 },
-                      { id: 'acc-08', name: 'Padded Shockproof Laptop Sleeve', price: 599, original: 1499 },
-                      { id: 'acc-06', name: 'Foldable Aluminum Cooling Stand', price: 749, original: 1899 }
-                    ].map(item => {
+                    {addonCatalog.map(item => {
                       const isChecked = selectedAddons.includes(item.id);
                       return (
                         <label
@@ -367,8 +375,9 @@ export default function LaptopDetailModal({
                             <span>{item.name}</span>
                           </div>
                           <div className="text-right shrink-0">
-                            <span className="font-bold text-slate-900">+{formatINR(item.price)}</span>
-                            <span className="text-[10px] text-slate-400 line-through ml-1.5">{formatINR(item.original)}</span>
+                            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                              DM for Deal
+                            </span>
                           </div>
                         </label>
                       );
